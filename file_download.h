@@ -111,6 +111,7 @@ public:
 
 	void start();
 	void cancel();
+	void pause();
 
 	[[nodiscard]] bool loadingLocal() const {
 		return (_localStatus == LocalStatus::Loading);
@@ -156,7 +157,7 @@ protected:
 		startLoading();
 	}
 
-	void cancel(FailureReason failed);
+	void cancel(FailureReason failed, bool isPaused = false);
 	void savePartialData();
 
 	void notifyAboutProgress();

@@ -341,7 +341,11 @@ void FileLoader::cancel() {
 	cancel(FailureReason::NoFailure);
 }
 
-void FileLoader::cancel(FailureReason fail) {
+void FileLoader::pause() {
+	cancel(FailureReason::NoFailure, true);
+}
+
+void FileLoader::cancel(FailureReason fail, bool isPaused) {
 	const auto started = (currentOffset() > 0);
 
 	// Save partial download data to cache before cleanup,
@@ -357,7 +361,7 @@ void FileLoader::cancel(FailureReason fail) {
 	if (_fileIsOpen) {
 		_file.close();
 		_fileIsOpen = false;
-		if (_toCache == LoadToFileOnly && fail == FailureReason::NoFailure) {
+		if ((_toCache == LoadToFileOnly || isPaused) && fail == FailureReason::NoFailure) {
 			// Keep the partial file for file-only downloads so we
 			// can resume from the written offset on next app start.
 		} else {
