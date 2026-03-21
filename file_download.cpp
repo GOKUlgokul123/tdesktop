@@ -392,6 +392,12 @@ void FileLoader::savePartialData() {
 		// For file-based downloads: read data from the partial file
 		// and save to cache for resume. We align to kDownloadPartSize
 		// to ensure clean resume boundaries.
+		if (_file.openMode() == QIODevice::WriteOnly) {
+			_file.close();
+			if (!_file.open(QIODevice::ReadOnly)) {
+				return;
+			}
+		}
 		const auto fileSize = _file.size();
 		const auto usableSize = (fileSize / Storage::kDownloadPartSize)
 			* int64(Storage::kDownloadPartSize);
